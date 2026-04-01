@@ -19,6 +19,7 @@
 
 ## Table of Contents
 
+- [Building & Running](#building--running)
 - [How It Became Public](#how-it-became-public)
 - [What Is Claude Code?](#what-is-claude-code)
 - [Documentation](#-documentation)
@@ -37,6 +38,33 @@
 - [GitPretty Setup](#gitpretty-setup)
 - [Contributing](#contributing)
 - [Disclaimer](#disclaimer)
+
+---
+
+## Building & Running
+
+### Prerequisites
+
+- [Bun](https://bun.sh) v1.1+ — `curl -fsSL https://bun.sh/install | bash`
+- An [Anthropic API key](https://console.anthropic.com/settings/keys)
+
+### Quick start
+
+```bash
+# Install dependencies
+bun install
+
+# Build
+bun run build
+
+# Run (interactive TUI)
+ANTHROPIC_API_KEY="sk-ant-..." bun dist/cli.mjs
+
+# Run (pipe mode — non-interactive)
+echo "What is 2+2?" | ANTHROPIC_API_KEY="sk-ant-..." bun dist/cli.mjs --print
+```
+
+> **Note:** Use `bun` to run, not `node`. The bundle relies on Bun-compatible module resolution.
 
 ---
 

@@ -259,7 +259,11 @@ const buildOptions: esbuild.BuildOptions = {
   // doesn't misclassify this file as CJS when it sees `module`/`exports`
   // references inside bundled lodash-es CJS detection code.
   banner: {
-    js: '#!/usr/bin/env node\n',
+    js: [
+      '#!/usr/bin/env node',
+      'import { createRequire as __bundleCR } from "module";',
+      'const require = __bundleCR(import.meta.url);',
+    ].join('\n') + '\n',
   },
 
 
